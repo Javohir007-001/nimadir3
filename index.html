@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Vazifalarim</title>
+    <style>
+        :root {
+            --blue: #007bff;
+            --green: #28a745;
+            --red: #dc3545;
+            --yellow: #ffc107;
+            --dark: #343a40;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        .todo-container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 10px solid var(--blue);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--blue);
+        }
+
+        .add-btn {
+            padding: 12px 20px;
+            background-color: var(--green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn:hover { background-color: #218838; }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #fff;
+            border: 1px solid #eee;
+            margin-bottom: 10px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--yellow); /* Kutilayotgan vazifa */
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        li.completed {
+            border-left-color: var(--green);
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-done {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+<div class="todo-container">
+    <h2>📝 Vazifalar Rejasi</h2>
+    
+    <div class="input-group">
+        <input type="text" id="todoInput" placeholder="Yangi vazifa kiriting...">
+        <button class="add-btn" onclick="addTask()">Qo'shish</button>
+    </div>
+
+    <ul id="todoList">
+        </ul>
+</div>
+
+<script>
+    function addTask() {
+        const input = document.getElementById('todoInput');
+        const taskText = input.value.trim();
+        
+        if (taskText === "") {
+            alert("Iltimos, vazifa kiriting!");
+            return;
+        }
+
+        const ul = document.getElementById('todoList');
+        const li = document.createElement('li');
+
+        li.innerHTML = `
+            <span>${taskText}</span>
+            <div class="actions">
+                <button class="btn-done" onclick="toggleComplete(this)">✓</button>
+                <button class="btn-delete" onclick="deleteTask(this)">✕</button>
+            </div>
+        `;
+
+        ul.appendChild(li);
+        input.value = ""; // Inputni tozalash
+    }
+
+    function toggleComplete(btn) {
+        const li = btn.parentElement.parentElement;
+        li.classList.toggle('completed');
+    }
+
+    function deleteTask(btn) {
+        const li = btn.parentElement.parentElement;
+        li.remove();
+    }
+
+    // Enter tugmasini bosganda ham qo'shish
+    document.getElementById('todoInput').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            addTask();
+        }
+    });
+</script>
+
+</body>
+</html>
